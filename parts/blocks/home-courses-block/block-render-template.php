@@ -20,7 +20,17 @@ $courses_query = get_field('courses_list');
             $link = $course['course_link'];
             ?>
         <<?php if ($link): echo 'a href="' .$link.'"' ; else: echo 'div '; endif; ?>class="courses-slider-wrap">
-            <img alt="<?php echo $image['alt']?>" src="<?php echo $image['url'] ?>">
+            <?php
+            // Sized file + srcset instead of the full original. sizes mirrors the slick
+            // breakpoints in global.js: 4 slides > 1200, 3 > 836, 2 > 440, else 1.
+            if ( ! empty( $image['ID'] ) ) {
+                echo wp_get_attachment_image( $image['ID'], 'medium_large', false, [
+                    'loading'  => 'lazy',
+                    'decoding' => 'async',
+                    'sizes'    => '(min-width: 1201px) 25vw, (min-width: 837px) 33vw, (min-width: 441px) 50vw, 100vw',
+                ] );
+            }
+            ?>
             <div class="overlay">
                 <h3><?php echo $title?></h3>
                 <p><?php echo $description?></p>

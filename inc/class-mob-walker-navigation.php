@@ -16,7 +16,8 @@ class Mob_Walker_Navigation extends Walker_Nav_Menu {
     function start_el(&$output, $item, $depth = 0, $args = array(), $current_object_id = 0)
     {
         $indent = str_repeat("\t", $depth);
-        $image = get_the_post_thumbnail_url($item->object_id);
+        // Attachment ID, not URL, so wp_get_attachment_image() can serve a sized file + srcset
+        $thumb_id = get_post_thumbnail_id($item->object_id);
         $title = get_the_title($item->object_id);
         $submenu_type = get_field('submenu_type', $item->menu_item_parent);
         $cta_header_title = get_field('cta_header_title', 'option');
@@ -26,7 +27,12 @@ class Mob_Walker_Navigation extends Walker_Nav_Menu {
         $cta_link_url = $cta_button ? $cta_button['url'] : '';
         if ($submenu_type) {
             $output .= "\n$indent<div class='menu-card-article-wrap'>\n";
-            $output .= "\n$indent<img alt='' src='$image' class='menu-card-article-image'>\n";
+            $output .= "\n$indent" . wp_get_attachment_image($thumb_id, 'medium_large', false, [
+                'class'    => 'menu-card-article-image',
+                'loading'  => 'lazy',
+                'decoding' => 'async',
+                'sizes'    => '100vw',
+            ]) . "\n";
             $output .= "\n$indent<a href='$item->url' class='menu-card-article-overlay overlay'>\n";
             $output .= "\n$indent<p>$title</p>\n";
             $output .= "\n$indent</a>\n";
@@ -49,7 +55,9 @@ class Mob_Walker_Navigation extends Walker_Nav_Menu {
                         $output .= "\n$indent<a href='$cta_link_url' class='menu-cta-link-area'>\n";
 
                         $image_html = wp_get_attachment_image($cta_image['id'], 'large', false, [
-                            'class' => 'cta-image'
+                            'class'    => 'cta-image',
+                            'loading'  => 'lazy',
+                            'decoding' => 'async',
                         ]);
                         $output .= "\n$indent$image_html\n";
 

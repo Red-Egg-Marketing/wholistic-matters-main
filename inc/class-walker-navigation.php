@@ -23,11 +23,16 @@ class Walker_Navigation extends Walker_Nav_Menu {
     function start_el(&$output, $item, $depth = 0, $args = array(), $current_object_id = 0)
     {
         $indent = str_repeat("\t", $depth);
-        $featured_image = get_the_post_thumbnail_url($item->object_id);
-        $alt_text = get_post_meta(get_post_thumbnail_id($item->object_id), '_wp_attachment_image_alt', true);
-        $image = get_field('category_image', $item->object . '_' . $item->object_id);
-        $image_url = is_array($image) ? ($image['url'] ?? '') : '';
-        $image_alt = is_array($image) ? ($image['alt'] ?? '') : '';
+        // Attachment IDs, not URLs, so wp_get_attachment_image() can serve a sized file + srcset
+        $thumb_id = get_post_thumbnail_id($item->object_id);
+        $image    = get_field('category_image', $item->object . '_' . $item->object_id);
+        $image_id = is_array($image) ? ($image['ID'] ?? 0) : (int) $image;
+
+        $img_attrs = [
+            'loading'  => 'lazy',
+            'decoding' => 'async',
+            'sizes'    => '(min-width: 1025px) 300px, 100vw',
+        ];
         $submenu_type = get_field('submenu_type', $item->menu_item_parent);
         if ($depth === 2) {
             if(!$image) {
@@ -40,7 +45,10 @@ class Walker_Navigation extends Walker_Nav_Menu {
                 $args = array(
                     'post_type' => 'article',
                     'post_status' => 'publish',
-                    'posts_per_page' => -1,
+                    // Only need to know whether there are 3+ articles
+                    'posts_per_page' => 3,
+                    'fields' => 'ids',
+                    'no_found_rows' => true,
                     //'meta_query'     => array(
                     //   array(
                     //      'key'     => '_yoast_wpseo_primary_article-category',
@@ -74,7 +82,7 @@ class Walker_Navigation extends Walker_Nav_Menu {
                 $query = new WP_Query( $args );
                 if (count($query->posts) > 2) {
                     $output .= "\n$indent<li class='menu-article-wrap'>\n";
-                    $output .= "\n$indent<img alt='$image_alt' src='$image_url' class='menu-article-image'>\n";
+                    $output .= "\n$indent" . wp_get_attachment_image($image_id, 'medium_large', false, $img_attrs + [ 'class' => 'menu-article-image' ]) . "\n";
                     if($item->menu_item_parent === "33") {
                         $output .= "\n$indent<a href='$item->url?id=hcp' class='menu-article-overlay'>\n";
                     } elseif ($item->menu_item_parent === "34") {
@@ -91,7 +99,7 @@ class Walker_Navigation extends Walker_Nav_Menu {
             }
         } elseif ($submenu_type) {
             $output .= "\n$indent<div class='menu-card-article-wrap'>\n";
-            $output .= "\n$indent<img alt='$alt_text' src='$featured_image' class='menu-card-article-image'>\n";
+            $output .= "\n$indent" . wp_get_attachment_image($thumb_id, 'medium_large', false, $img_attrs + [ 'class' => 'menu-card-article-image' ]) . "\n";
             $output .= "\n$indent<a href='$item->url' class='menu-card-article-overlay'>\n";
             $output .= "\n$indent<div class='menu-card-article-overlay-content-wrap'>\n";
             $output .= "\n$indent<p>$item->title</p>\n";
@@ -143,7 +151,9 @@ if ($cta_image || $cta_button) {
 
 						if ($cta_image) {
 							$image_html = wp_get_attachment_image($cta_image['id'], 'large', false, [
-								'class' => 'cta-image'
+								'class'    => 'cta-image',
+								'loading'  => 'lazy',
+								'decoding' => 'async',
 							]);
 							$output .= "\n$indent$image_html\n";
 						}

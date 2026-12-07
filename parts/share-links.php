@@ -3,9 +3,9 @@
 	<ul class="share-box__links share-links">
 		<?php
 		$share_links = [
-			//'facebook'  => 'fab fa-facebook-f',
+			'facebook'  => 'fab fa-facebook-f',
 			//'twitter'   => 'fab fa-twitter',
-			//'linkedin'  => 'fab fa-linkedin-in',
+			'linkedin'  => 'fab fa-linkedin-in',
 //			'tumblr'    => 'fab fa-tumblr',
 //			'reddit'    => 'fab fa-reddit',
 //			'pinterest' => 'fab fa-pinterest-p',

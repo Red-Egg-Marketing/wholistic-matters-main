@@ -481,6 +481,7 @@ img.fancybox-image {
 			.author-block-wrap.mobile-author {
 				display: flex;
 				position: relative;
+				align-items: center;
 				margin-bottom: rem-calc(40);
 				.author-block {
 					flex-direction: row;

@@ -329,13 +329,15 @@ function get_share_link_url( $post_id = null, $network = 'facebook' ) {
 
 	switch ( $network ) {
 		case 'facebook':
-			$share_url = 'https://www.facebook.com/sharer/sharer.php?u=' . $post_url;
+			//$share_url = 'https://www.facebook.com/sharer/sharer.php?u=' . $post_url;
+			$share_url = 'https://www.facebook.com/WholisticMatters/';
 			break;
 		case 'twitter':
 			$share_url = "https://twitter.com/intent/tweet?url={$post_url}&text={$post_title}";
 			break;
 		case 'linkedin':
-			$share_url = 'https://www.linkedin.com/cws/share?url=' . $post_url;
+			//$share_url = 'https://www.linkedin.com/cws/share?url=' . $post_url;
+			$share_url = 'https://www.linkedin.com/company/wholisticmatters';
 			break;
 		case 'pinterest':
 			$share_url = "http://pinterest.com/pin/create/button/?url={$post_url}&media={$thumb_url}&description={$post_title}";

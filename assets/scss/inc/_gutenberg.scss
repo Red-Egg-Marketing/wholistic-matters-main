@@ -29,7 +29,7 @@
 .popular-posts {
 	background: #FFFFFF;
 	margin-top: rem-calc(37);
-	
+
 	.articles-slider {
 		.slick-slide {
 			background: #F5F5F5;
@@ -390,11 +390,12 @@
 		.outline-button {
 			padding: 0 rem-calc(20);
 			border-color: #FFFFFF;
-			color: #FFFFFF;
+			background-color: #FFFFFF;
+			color: #000000;
 
 			svg {
 				path {
-					fill: #ffffff;
+					fill: #000000;
 				}
 			}
 

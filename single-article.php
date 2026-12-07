@@ -225,6 +225,7 @@ get_header(); ?>
                     </div>
                     <div class="single-article-content-left-description">
                         <?php the_content(); ?>
+                        <?php echo get_field( 'article-podcast-cta', 'option' ); ?>
                         <?php if ($term_audience[0]->slug === 'hcp') : ?>
                             <?php get_template_part( 'parts/media-text-hcp' ); ?>
                         <?php elseif ($term_audience[0]->slug === 'ne') : ?>

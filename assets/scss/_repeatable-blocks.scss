@@ -251,7 +251,7 @@ section {
 	align-items: flex-start;
 	position: absolute;
 	top: rem-calc(-20);
-	right: rem-calc(-60);
+	right: 0;
 	height: rem-calc(50);
 	width: 100%;
 	max-width: rem-calc(156);
@@ -266,15 +266,19 @@ section {
 		width: 100%;
 		flex-direction: row;
 		align-items: flex-start;
-		justify-content: space-between;
+		justify-content: center;
 		column-gap: 0;
 		.share-links__item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
 			width: rem-calc(16);
 			height: rem-calc(16);
 			text-decoration: none;
 			margin-left: rem-calc(12);
 			text-align: center;
-			> a{
+			> a, button{
+				text-decoration: none;
 				span {
 					font-size: rem-calc(16);
 					color: $sub-color;
@@ -283,13 +287,17 @@ section {
 					}
 				}
 			}
-			svg {
+			svg, button.print-btn {
 				width: inherit;
 				height: inherit;
 				&:hover {
 					opacity: 0.5;
+					background-color: inherit;
 					cursor: pointer;
 				}
+			}
+			button.print-btn {
+				padding: 0;
 			}
 		}
 	}
@@ -297,7 +305,7 @@ section {
 		right: 0;
 	}
 	@include breakpoint(small down) {
-		top: rem-calc(-60);
+		//top: rem-calc(-60);
 	}
 }
 .share-box.toggle {
@@ -311,7 +319,7 @@ section {
 }
 
 .share-box__links {
-	
+
 }
 
 /* ---------------------------------------

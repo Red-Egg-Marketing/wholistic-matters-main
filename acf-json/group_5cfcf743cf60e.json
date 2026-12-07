@@ -574,6 +574,28 @@
             "selected": 0
         },
         {
+            "key": "field_6b12fe998f775",
+            "label": "Article/Podcast CTA",
+            "name": "article-podcast-cta",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "relevanssi_exclude": 0,
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6ac6c6f07500a",
             "label": "HCP Media & Text",
             "name": "mt_hcp",

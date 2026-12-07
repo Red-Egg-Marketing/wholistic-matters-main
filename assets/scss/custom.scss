@@ -446,9 +446,10 @@ img.fancybox-image {
 					margin: 0 rem-calc(16);
 				}
 				.share-button {
+					margin-top: rem-calc(36);
+					margin-right: rem-calc(60);
+					margin-bottom: rem-calc(36);
 					svg {
-						margin-top: rem-calc(36);
-						margin-left: rem-calc(60);
 						width: rem-calc(24);
 						height: rem-calc(24);
 					}
@@ -1039,7 +1040,7 @@ img.fancybox-image {
 
 /* Print Aritcles */
 @media print {
-	header, .mt-hcp-ne, .navigation-wrap, .sidebar, .acf-custom-subscribe-form-process, .references-list, footer {
+	header, .mt-hcp-ne, .navigation-wrap, .sidebar, .acf-custom-subscribe-form-process, .references-list, .share-button, .share-box, footer {
 		display: none!important;
 	}
 }

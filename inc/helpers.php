@@ -470,7 +470,7 @@ function starter_section_style( $block ) {
 	$padding    = starter_wp_spacing_get_css_variable_inline_style( $block_type, $block, 'padding' );
 	$margin     = starter_wp_spacing_get_css_variable_inline_style( $block_type, $block, 'margin' );
 
-	// Block Padding 
+	// Block Padding
 	if ( $padding ) {
 		$styles .= implode( ' ', $padding );
 	}
@@ -545,7 +545,7 @@ function starter_block_attributes( $class = '', $block = [] ) {
 			'style' => starter_section_style( $block ),
 		];
 	}
-	
+
 	$atts_string = '';
 	foreach ( array_filter( $atts ) as $name => $val ) {
 		$atts_string .= "{$name}='{$val}' ";
